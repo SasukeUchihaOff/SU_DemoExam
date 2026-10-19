@@ -15,6 +15,9 @@ class Category(models.Model):
         managed = False
         db_table = 'category'
 
+    def __str__(self):
+        return self.category
+
 
 class Factory(models.Model):
     factory = models.TextField(blank=True, null=True)
@@ -22,6 +25,9 @@ class Factory(models.Model):
     class Meta:
         managed = False
         db_table = 'factory'
+
+    def __str__(self):
+        return self.factory
 
 
 class OrderPositions(models.Model):
