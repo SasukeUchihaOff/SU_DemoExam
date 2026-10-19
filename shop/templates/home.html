@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог товаров</title>
+</head>
+<body>
+    <h1>Каталог товаров "Чудо обувь"</h1>
+{% for product in products %}
+<div class="main-card">
+    <img src="..."
+    <div class="card-info">
+        <p>{{ product.factory }} | {{ product.name }}</p>
+        <p>Категория: {{ product.category }}</p>
+        <p>Колличество: {{ product.count }}</p>
+        <p>Состав: {{ product.components }}</p>
+    </div>
+</div>
+{% endfor %}
+</body>
