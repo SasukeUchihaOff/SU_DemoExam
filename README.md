@@ -2,31 +2,31 @@
 
 The repository was established to prepare for demo exam
 
-## Стек
+## Stack
 
 - Python 3.10+
 - Django 5.2
 - SQLite
 
-## Установка и запуск
+## Install and run
 
-1. Клонируйте репозиторий и перейдите в папку проекта:
+1. Clone repository and go to file folder:
 ```commandline
-   git clone <ссылка на репозиторий>
+   git clone <link to the repostitory>
    cd DE
 ```
-2. Создайте и активируйте виртуальное окружение:
+2. Make and activate Virtual Environment:
 ```commandline
    python -m venv venv
    venv\Scripts\activate          # Windows
    source venv/bin/activate       # Linux / macOS
 ```
-3. Установите зависимости:
+3. Install dependencies:
 ```commandline
    pip install -r requirements.txt
 ```
-4. Запустите сервер:
+4. Run server:
 ```commandline
    python manage.py runserver
 ```
-5. Откройте http://127.0.0.1:8000/
+5. Open http://127.0.0.1:8000/
