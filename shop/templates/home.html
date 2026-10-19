@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,7 @@
     <h1>Каталог товаров "Чудо обувь"</h1>
 {% for product in products %}
 <div class="main-card">
-    <img src="..."
+    <img src="{% static product.img %}">
     <div class="card-info">
         <p>{{ product.factory }} | {{ product.name }}</p>
         <p>Категория: {{ product.category }}</p>
@@ -18,3 +19,4 @@
 </div>
 {% endfor %}
 </body>
+</html>
