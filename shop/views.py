@@ -8,6 +8,12 @@ def home_view(request):
         count = 0
         for stockitem in product.stockitems_set.all():
             count += stockitem.available_count
+        if count > 5:
+            count = "Много"
+        else:
+            if count <= 3:
+                product.color = "red"
+            count = "Мало"
         product.count = count
         products.append(product)
     context = {"products": products}
