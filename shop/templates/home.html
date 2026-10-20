@@ -4,6 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <title>Каталог товаров</title>
+    <style>
+        img{
+            width: 256px;
+        }
+
+        .main-card{
+            display: flex;
+            flex-direction: row;
+            width: 70%;
+            border: 1px solid black;
+            align-items: center;
+        }
+    </style>
 </head>
 <body>
     <h1>Каталог товаров "Чудо обувь"</h1>
@@ -12,8 +25,12 @@
     <img src="{% static product.img %}">
     <div class="card-info">
         <p>{{ product.factory }} | {{ product.name }}</p>
-        <p>Категория: {{ product.category }}</p>
-        <p>Колличество: {{ product.count }}</p>
+        <table width="100%">
+            <tr>
+                <td><p>Категория: {{ product.category }}</p></td><td><p>{{ product.price }} Р</p></td>
+            </tr>
+        </table>
+        <p>Колличество: {{ product.stockitems.set.all }}</p>
         <p>Состав: {{ product.components }}</p>
     </div>
 </div>
