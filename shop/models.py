@@ -16,7 +16,7 @@ class Category(models.Model):
         db_table = 'category'
 
     def __str__(self):
-        return self.category
+        return f"Навзание:{self.category}"
 
 
 class Factory(models.Model):
@@ -27,7 +27,7 @@ class Factory(models.Model):
         db_table = 'factory'
 
     def __str__(self):
-        return self.factory
+        return f"Название: {self.factory}"
 
 
 class OrderPositions(models.Model):
@@ -41,6 +41,9 @@ class OrderPositions(models.Model):
         managed = False
         db_table = 'order_positions'
 
+    def __str__(self):
+        return f"Заказы: {self.order}. Позиция: {self.product}"
+
 
 class Orders(models.Model):
     order_date = models.TextField(blank=True, null=True)
@@ -49,6 +52,9 @@ class Orders(models.Model):
     class Meta:
         managed = False
         db_table = 'orders'
+
+    def __str__(self):
+        return f"{self.id} от {self.user}"
 
 
 class Products(models.Model):
@@ -65,6 +71,9 @@ class Products(models.Model):
         managed = False
         db_table = 'products'
 
+    def __str__(self):
+        return f"Категории: {self.category}. Подкатегория: {self.subcategory}. Описание: {self.description}. Цена: {self.price}"
+
 
 class Roles(models.Model):
     role = models.TextField(blank=True, null=True)
@@ -73,6 +82,9 @@ class Roles(models.Model):
         managed = False
         db_table = 'roles'
 
+    def __str__(self):
+        return f"Роль: {self.role}"
+
 
 class Sizes(models.Model):
     size = models.FloatField(blank=True, null=True)
@@ -80,6 +92,9 @@ class Sizes(models.Model):
     class Meta:
         managed = False
         db_table = 'sizes'
+
+    def __str__(self):
+        return f"Размер: {self.size}"
 
 
 class StockItems(models.Model):
@@ -91,6 +106,9 @@ class StockItems(models.Model):
         managed = False
         db_table = 'stock_items'
 
+    def __str__(self):
+        return f"Название: {self.product}. Размер: {self.size}. Доступно: {self.available_count}"
+
 
 class Subcategory(models.Model):
     subcategory = models.TextField(blank=True, null=True)
@@ -99,6 +117,8 @@ class Subcategory(models.Model):
         managed = False
         db_table = 'subcategory'
 
+    def __str__(self):
+        return f"Название подкатегории: {self.subcategory}"
 
 class Users(models.Model):
     second_name = models.TextField(blank=True, null=True)
@@ -110,3 +130,6 @@ class Users(models.Model):
     class Meta:
         managed = False
         db_table = 'users'
+
+    def __str__(self):
+        return f"ФИО: {self.first_name} {self.second_name} {self.last_name}. Логин: {self.login}, {self.role}"
