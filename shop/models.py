@@ -16,7 +16,7 @@ class Category(models.Model):
         db_table = 'category'
 
     def __str__(self):
-        return f"Навзание:{self.category}"
+        return f"Категория: {self.category}"
 
 
 class Factory(models.Model):
@@ -27,7 +27,7 @@ class Factory(models.Model):
         db_table = 'factory'
 
     def __str__(self):
-        return f"Название: {self.factory}"
+        return f"Производитель: {self.factory}"
 
 
 class OrderPositions(models.Model):
@@ -72,7 +72,7 @@ class Products(models.Model):
         db_table = 'products'
 
     def __str__(self):
-        return f"Категории: {self.category}. Подкатегория: {self.subcategory}. Описание: {self.description}. Цена: {self.price}"
+        return f"{self.category}. {self.subcategory}. Описание: {self.description}. Цена: {self.price}"
 
 
 class Roles(models.Model):
@@ -107,7 +107,7 @@ class StockItems(models.Model):
         db_table = 'stock_items'
 
     def __str__(self):
-        return f"Название: {self.product}. Размер: {self.size}. Доступно: {self.available_count}"
+        return f"{self.product}. {self.size}. Доступно: {self.available_count}"
 
 
 class Subcategory(models.Model):
@@ -118,7 +118,7 @@ class Subcategory(models.Model):
         db_table = 'subcategory'
 
     def __str__(self):
-        return f"Название подкатегории: {self.subcategory}"
+        return f"Подкатегория: {self.subcategory}"
 
 class Users(models.Model):
     second_name = models.TextField(blank=True, null=True)
@@ -132,4 +132,4 @@ class Users(models.Model):
         db_table = 'users'
 
     def __str__(self):
-        return f"ФИО: {self.first_name} {self.second_name} {self.last_name}. Логин: {self.login}, {self.role}"
+        return f"ФИО: {self.first_name} {self.second_name} {self.last_name}"
