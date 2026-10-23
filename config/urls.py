@@ -16,9 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from shop.views import home_view
+from shop.views import home_view, minimal_login
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", home_view, name="home")
+    path("", home_view, name="home"),
+    path("login/", minimal_login, name="login"),
 ]
