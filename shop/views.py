@@ -1,9 +1,31 @@
-from django.shortcuts import render
-from .models import Products
+from django.shortcuts import render, redirect
+from .models import Products, Users
 from datetime import datetime
+
+def fill_user_info(request):
+    if request.session.get("user_id"):
+        user = Users.objects.get(id=request.session.get("user_id"))
+        request.session["full_name"] = f"{user.second_name} {user.first_name} {user.last_name}"
+        request.session["is_admin"] = user.role.id == 1
+        request.session["is_manager"] = user.role.id == 2
+        return request
+
+
+
+def minimal_login(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        if Users.objects.filter(login=username):
+            user = Users.objects.filter(login=username).first()
+            request.session["user_id"] = user.id
+            return redirect("home")
+        return render(request,"login.html")
+    return render(request, "login.html")
+
 
 
 def home_view(request):
+    request = fill_user_info(request)
     products = []
     current_month = datetime.now().month
     previous_month = current_month - 1
